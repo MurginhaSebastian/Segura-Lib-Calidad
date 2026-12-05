@@ -1,0 +1,379 @@
+@model IncidenteViewModel
+@{
+    ViewData["Title"] = "Registrar incidente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1"><i class="bi bi-shield-exclamation text-primary me-2"></i>Registrar incidente</h2>
+            <p class="text-muted mb-0">Tu reporte puede ser 100% anónimo. Al enviarlo recibirás un código de seguimiento.</p>
+        </div>
+
+        <form asp-action="Crear" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-1-circle-fill text-primary me-2"></i>¿Qué pasó?</h5>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TipoIncidenteId" class="form-label">Tipo de incidente</label>
+                            <select asp-for="TipoIncidenteId" asp-items="(SelectList)ViewBag.Tipos" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="TipoIncidenteId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ZonaId" class="form-label">Zona</label>
+                            <select asp-for="ZonaId" asp-items="(SelectList)ViewBag.Zonas" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="ZonaId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Titulo" class="form-label">Título</label>
+                        <input asp-for="Titulo" class="form-control" maxlength="150" placeholder="Ej: Robo de celular en la esquina" />
+                        <span asp-validation-for="Titulo" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Descripcion" class="form-label">Descripción</label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="4" maxlength="2000" placeholder="Describe lo ocurrido con el mayor detalle posible"></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-0">
+                        <label asp-for="FechaHoraIncidente" class="form-label">Fecha y hora del incidente</label>
+                        <input asp-for="FechaHoraIncidente" type="datetime-local" step="60" class="form-control" />
+                        <span asp-validation-for="FechaHoraIncidente" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Ubicación -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-2-circle-fill text-primary me-2"></i>Ubicación del reporte</h5>
+
+                    <input asp-for="Latitud" type="hidden" />
+                    <input asp-for="Longitud" type="hidden" />
+                    <div id="estadoUbicacion" class="alert alert-info mb-2"><i class="bi bi-geo-alt me-2"></i>Obteniendo tu ubicación…</div>
+                    <button type="button" id="btnReintentar" class="btn btn-outline-secondary btn-sm" style="display:none">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Reintentar obtener ubicación
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Evidencia con cámara en tiempo real -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1"><i class="bi bi-3-circle-fill text-primary me-2"></i>Evidencia en tiempo real</h5>
+                    <p class="text-muted small mb-3">
+                        Por autenticidad, solo se aceptan fotos tomadas con la cámara en este momento (mínimo 1, máximo 5).
+                        No se pueden subir archivos de la galería.
+                    </p>
+
+                    <!-- Input oculto: recibe las fotos capturadas por JavaScript -->
+                    <input asp-for="Evidencias" type="file" multiple accept="image/jpeg" class="d-none" tabindex="-1" />
+
+                    <div id="avisoCamara" class="alert alert-secondary d-none" role="alert"></div>
+
+                    <div id="zonaVideo" class="ratio ratio-16x9 bg-dark rounded-3 overflow-hidden mb-3 d-none">
+                        <video id="video" autoplay playsinline muted></video>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <button type="button" id="btnCamara" class="btn btn-outline-primary">
+                            <i class="bi bi-camera-video-fill me-2"></i>Habilitar cámara
+                        </button>
+                        <button type="button" id="btnCapturar" class="btn btn-primary d-none">
+                            <i class="bi bi-camera-fill me-2"></i>Capturar foto
+                        </button>
+                        <button type="button" id="btnApagar" class="btn btn-outline-secondary d-none">
+                            <i class="bi bi-camera-video-off-fill me-2"></i>Apagar cámara
+                        </button>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold">Fotos capturadas</span>
+                        <span id="contadorFotos" class="badge text-bg-secondary">0 / 5</span>
+                    </div>
+                    <div id="galeria" class="row g-2"></div>
+                    <p id="galeriaVacia" class="text-muted small mb-0">Aún no has capturado ninguna foto.</p>
+                </div>
+            </div>
+
+            <!-- 4. Privacidad -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-4-circle-fill text-primary me-2"></i>Privacidad</h5>
+
+                    <div class="form-check form-switch mb-3 fs-5">
+                        <input asp-for="EsAnonimo" class="form-check-input" id="chkAnonimo" role="switch" />
+                        <label asp-for="EsAnonimo" for="chkAnonimo" class="form-check-label">
+                            <i class="bi bi-incognito me-1"></i>Quiero que mi denuncia sea anónima
+                        </label>
+                    </div>
+
+                    <div id="datosDenunciante" class="border rounded-3 p-3 bg-light" style="display:none">
+                        <p class="text-muted mb-2">Datos de contacto (indica al menos correo o teléfono):</p>
+                        <div class="mb-2">
+                            <input asp-for="Nombre" class="form-control" placeholder="Nombre" />
+                        </div>
+                        <div class="mb-2">
+                            <input asp-for="Email" class="form-control" placeholder="Correo electrónico" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <input asp-for="Telefono" class="form-control" placeholder="Teléfono" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid mb-4">
+                <button type="submit" id="btnEnviar" class="btn btn-primary btn-lg" disabled>
+                    <i class="bi bi-send-fill me-2"></i>Enviar reporte
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // ===== Mostrar u ocultar los datos del denunciante =====
+        const chk = document.getElementById('chkAnonimo');
+        const caja = document.getElementById('datosDenunciante');
+        function actualizarCaja() { caja.style.display = chk.checked ? 'none' : 'block'; }
+        chk.addEventListener('change', actualizarCaja);
+        actualizarCaja();
+
+        // ===== Ubicación automática del dispositivo =====
+        const lat = document.getElementById('Latitud');
+        const lng = document.getElementById('Longitud');
+        const estado = document.getElementById('estadoUbicacion');
+        const btnReintentar = document.getElementById('btnReintentar');
+        const btnEnviar = document.getElementById('btnEnviar');
+        const formulario = btnEnviar.closest('form');
+
+        function mostrar(clase, texto) {
+            const iconos = { info: 'bi-geo-alt', success: 'bi-check-circle-fill', danger: 'bi-exclamation-triangle-fill' };
+            estado.className = 'alert alert-' + clase + ' mb-2';
+            estado.innerHTML = '<i class="bi ' + iconos[clase] + ' me-2"></i>' + texto;
+        }
+
+        function obtenerUbicacion() {
+            btnEnviar.disabled = true;
+            btnReintentar.style.display = 'none';
+            lat.value = '';
+            lng.value = '';
+            mostrar('info', 'Obteniendo tu ubicación…');
+
+            if (!navigator.geolocation) {
+                mostrar('danger', 'Tu navegador no permite obtener la ubicación, por lo que no se puede enviar el reporte.');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    lat.value = pos.coords.latitude.toFixed(6);
+                    lng.value = pos.coords.longitude.toFixed(6);
+                    mostrar('success', 'Ubicación detectada (precisión aproximada: ' + Math.round(pos.coords.accuracy) + ' m).');
+                    btnEnviar.disabled = false;
+                },
+                err => {
+                    const msg = err.code === 1
+                        ? 'Permiso de ubicación denegado. Permítelo en el navegador (ícono del candado junto a la dirección) y pulsa Reintentar.'
+                        : 'No se pudo obtener tu ubicación. Pulsa Reintentar.';
+                    mostrar('danger', msg);
+                    btnReintentar.style.display = 'inline-block';
+                },
+                { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+            );
+        }
+
+        btnReintentar.addEventListener('click', obtenerUbicacion);
+
+        // ===== Cámara en tiempo real =====
+        const MAX_FOTOS = 5;
+        const inputEvidencias = document.getElementById('Evidencias');
+        const video = document.getElementById('video');
+        const zonaVideo = document.getElementById('zonaVideo');
+        const btnCamara = document.getElementById('btnCamara');
+        const btnCapturar = document.getElementById('btnCapturar');
+        const btnApagar = document.getElementById('btnApagar');
+        const avisoCamara = document.getElementById('avisoCamara');
+        const galeria = document.getElementById('galeria');
+        const galeriaVacia = document.getElementById('galeriaVacia');
+        const contadorFotos = document.getElementById('contadorFotos');
+
+        let stream = null;
+        let fotos = []; // cada elemento: { file, url }
+
+        function avisar(clase, texto) {
+            avisoCamara.className = 'alert alert-' + clase;
+            avisoCamara.textContent = texto;
+        }
+
+        function ocultarAviso() {
+            avisoCamara.className = 'alert alert-secondary d-none';
+            avisoCamara.textContent = '';
+        }
+
+        function sincronizarInput() {
+            // Pasa las fotos capturadas al input oculto para que viajen en el POST
+            const dt = new DataTransfer();
+            fotos.forEach(f => dt.items.add(f.file));
+            inputEvidencias.files = dt.files;
+        }
+
+        function dibujarGaleria() {
+            galeria.innerHTML = '';
+            fotos.forEach((foto, i) => {
+                const col = document.createElement('div');
+                col.className = 'col-6 col-md-4 position-relative';
+
+                const img = document.createElement('img');
+                img.src = foto.url;
+                img.alt = 'Evidencia ' + (i + 1);
+                img.className = 'img-fluid rounded-3 border';
+
+                const borrar = document.createElement('button');
+                borrar.type = 'button';
+                borrar.className = 'btn btn-danger btn-sm position-absolute top-0 end-0 m-2';
+                borrar.title = 'Eliminar foto';
+                borrar.innerHTML = '<i class="bi bi-trash-fill"></i>';
+                borrar.addEventListener('click', () => eliminarFoto(i));
+
+                col.appendChild(img);
+                col.appendChild(borrar);
+                galeria.appendChild(col);
+            });
+
+            galeriaVacia.style.display = fotos.length ? 'none' : 'block';
+            contadorFotos.textContent = fotos.length + ' / ' + MAX_FOTOS;
+            contadorFotos.className = 'badge ' + (fotos.length ? 'text-bg-success' : 'text-bg-secondary');
+            btnCapturar.disabled = fotos.length >= MAX_FOTOS;
+        }
+
+        function eliminarFoto(indice) {
+            URL.revokeObjectURL(fotos[indice].url);
+            fotos.splice(indice, 1);
+            sincronizarInput();
+            dibujarGaleria();
+            ocultarAviso();
+        }
+
+        async function habilitarCamara() {
+            if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                avisar('danger', 'Tu navegador o esta conexión no permite usar la cámara. Usa un navegador actualizado y abre el sitio con HTTPS o localhost.');
+                return;
+            }
+
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                });
+                video.srcObject = stream;
+                zonaVideo.classList.remove('d-none');
+                btnCamara.classList.add('d-none');
+                btnCapturar.classList.remove('d-none');
+                btnApagar.classList.remove('d-none');
+                ocultarAviso();
+            } catch (err) {
+                const mensajes = {
+                    NotAllowedError: 'Permiso de cámara denegado. Permítelo en el navegador (ícono del candado junto a la dirección) y pulsa Habilitar cámara.',
+                    NotFoundError: 'No se encontró ninguna cámara en este dispositivo.',
+                    NotReadableError: 'La cámara está siendo usada por otra aplicación. Ciérrala e inténtalo de nuevo.'
+                };
+                avisar('danger', mensajes[err.name] || 'No se pudo iniciar la cámara.');
+            }
+        }
+
+        function apagarCamara() {
+            if (stream) {
+                stream.getTracks().forEach(t => t.stop());
+                stream = null;
+            }
+            video.srcObject = null;
+            zonaVideo.classList.add('d-none');
+            btnCapturar.classList.add('d-none');
+            btnApagar.classList.add('d-none');
+            btnCamara.classList.remove('d-none');
+        }
+
+        function capturarFoto() {
+            if (!stream || video.videoWidth === 0) {
+                avisar('warning', 'La cámara aún no está lista. Espera un segundo e inténtalo de nuevo.');
+                return;
+            }
+            if (fotos.length >= MAX_FOTOS) {
+                avisar('warning', 'Alcanzaste el máximo de ' + MAX_FOTOS + ' fotos.');
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Sello de fecha, hora y coordenadas sobre la imagen
+            const ahora = new Date();
+            const sello = ahora.toLocaleString('es-PE') + (lat.value ? '  |  ' + lat.value + ', ' + lng.value : '');
+            const barra = Math.round(canvas.height * 0.06);
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            ctx.fillRect(0, canvas.height - barra, canvas.width, barra);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = Math.round(barra * 0.6) + 'px sans-serif';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(sello, 12, canvas.height - barra / 2);
+
+            canvas.toBlob(blob => {
+                if (!blob) {
+                    avisar('danger', 'No se pudo capturar la foto. Inténtalo de nuevo.');
+                    return;
+                }
+                const marca = ahora.toISOString().replace(/[-:T]/g, '').slice(0, 14);
+                const file = new File([blob], 'evidencia_' + marca + '.jpg', { type: 'image/jpeg', lastModified: ahora.getTime() });
+                fotos.push({ file: file, url: URL.createObjectURL(blob) });
+                sincronizarInput();
+                dibujarGaleria();
+                ocultarAviso();
+            }, 'image/jpeg', 0.85);
+        }
+
+        btnCamara.addEventListener('click', habilitarCamara);
+        btnCapturar.addEventListener('click', capturarFoto);
+        btnApagar.addEventListener('click', apagarCamara);
+        window.addEventListener('pagehide', apagarCamara);
+        dibujarGaleria();
+
+        // ===== Validación al enviar =====
+        formulario.addEventListener('submit', e => {
+            if (!lat.value || !lng.value) {
+                e.preventDefault();
+                mostrar('danger', 'Necesitamos tu ubicación para enviar el reporte.');
+                btnReintentar.style.display = 'inline-block';
+                return;
+            }
+            if (fotos.length === 0) {
+                e.preventDefault();
+                avisar('danger', 'Debes capturar al menos una foto con la cámara antes de enviar el reporte.');
+                avisoCamara.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            apagarCamara();
+        });
+
+        obtenerUbicacion();
+    </script>
+}

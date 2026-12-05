@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/__pycache__/
+.pytest_cache/
+.coverage
+.venv/
+.vs/
+*.user
+.env
+resultados-locales/
+originales-locales/
+src/SeguraLib/wwwroot/uploads/

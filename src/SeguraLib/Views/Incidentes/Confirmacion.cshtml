@@ -1,0 +1,59 @@
+@model Incidente
+@{
+    ViewData["Title"] = "Reporte registrado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 text-center">
+
+        <div class="mb-4">
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+            <h2 class="fw-bold mt-2">¡Reporte registrado!</h2>
+            <p class="text-muted mb-0">Tu incidente fue guardado correctamente.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <p class="mb-2 text-muted">Tu código de seguimiento es:</p>
+                <h2 class="border border-2 border-success rounded-3 p-3 bg-white font-monospace user-select-all" id="token">@Model.TokenSeguimiento</h2>
+
+                <button type="button" id="btnCopiar" class="btn btn-outline-primary btn-sm mb-3">
+                    <i class="bi bi-clipboard me-1"></i>Copiar código
+                </button>
+
+                <div class="alert alert-warning text-start mb-0" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Guárdalo:</strong> es la única forma de consultar el estado de tu reporte.
+                </div>
+            </div>
+        </div>
+
+        <ul class="list-group shadow-sm text-start mb-4">
+            <li class="list-group-item"><i class="bi bi-card-heading text-primary me-2"></i><strong>Título:</strong> @Model.Titulo</li>
+            <li class="list-group-item"><i class="bi bi-tag-fill text-primary me-2"></i><strong>Tipo:</strong> @Model.TipoIncidente?.Nombre</li>
+            <li class="list-group-item"><i class="bi bi-geo-alt-fill text-primary me-2"></i><strong>Zona:</strong> @Model.Zona?.Nombre</li>
+            <li class="list-group-item"><i class="bi bi-hourglass-split text-primary me-2"></i><strong>Estado:</strong> @Model.Estado</li>
+        </ul>
+
+        <a asp-action="Crear" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Registrar otro incidente
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const btnCopiar = document.getElementById('btnCopiar');
+        btnCopiar.addEventListener('click', () => {
+            const texto = document.getElementById('token').innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                btnCopiar.innerHTML = '<i class="bi bi-check2 me-1"></i>¡Copiado!';
+                btnCopiar.classList.replace('btn-outline-primary', 'btn-success');
+                setTimeout(() => {
+                    btnCopiar.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copiar código';
+                    btnCopiar.classList.replace('btn-success', 'btn-outline-primary');
+                }, 2000);
+            });
+        });
+    </script>
+}
