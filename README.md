@@ -8,8 +8,9 @@ Aplicación web de reporte ciudadano de incidentes hecha con ASP.NET Core MVC (.
 
 | Material | Ubicación |
 | --- | --- |
-| Informe y demostración | [Resumen técnico de la entrega](documentacion/informe-de-calidad.md) |
-| Matriz de casos de prueba | [Versión pública en CSV](documentacion/matriz-casos.csv) |
+| Informe de calidad | [Word (.docx)](documentacion/informe-de-calidad.docx) · [Resumen técnico](documentacion/informe-de-calidad.md) |
+| Matriz de casos de prueba | [Excel (.xlsx)](documentacion/matriz-casos.xlsx) · [CSV](documentacion/matriz-casos.csv) |
+| Exposición final | [PowerPoint (.pptx)](documentacion/exposicion-seguralib.pptx) |
 | Preparación de la base | [Esquema y catálogos SQL](base-de-datos/preparar.sql) |
 | Capturas de prueba | [Selenium con datos simulados](evidencias/imagenes/) |
 | Reportes de las pruebas | [Evidencias de ejecución](evidencias/) |
@@ -84,7 +85,7 @@ SeguraLib.sln            Solución de la aplicación y pruebas xUnit
 src/SeguraLib/           Aplicación MVC, vistas y recursos web
 base-de-datos/           Script de SQL Server con esquema y catálogos de demostración
 pruebas/                xUnit, Selenium, SQL Server y k6
-documentacion/          Resumen técnico y matriz pública de casos
+documentacion/          Informe en Word, matriz en Excel y exposición en PowerPoint
 evidencias/imagenes/    Capturas de Selenium con datos simulados
 evidencias/reportes/    Resultados públicos de las pruebas
 ```
@@ -101,4 +102,4 @@ evidencias/reportes/    Resultados públicos de las pruebas
 
 [Consultar los reportes y las capturas de la entrega](evidencias/README.md#reportes)
 
-La versión pública incluye un esquema con catálogos de demostración, una matriz de casos sin datos de entrada y evidencias generadas con datos simulados. Los archivos originales del equipo se conservan localmente.
+La versión pública incluye un esquema con catálogos de demostración, documentos sin datos identificables y evidencias generadas con datos simulados. Los archivos originales del equipo se conservan localmente.
