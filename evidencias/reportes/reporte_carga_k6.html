@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resumen de Carga - SeguraLib (k6)</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; background: #f8fafc; color: #0f172a; margin: 32px; }
+    .wrap { max-width: 860px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    p.sub { margin: 0 0 20px; color: #475569; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .card { background: #f1f5f9; border-radius: 10px; padding: 14px; }
+    .card .lbl { font-size: 12px; color: #475569; }
+    .card .val { font-size: 20px; font-weight: 700; margin-top: 4px; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f8fafc; color: #334155; font-weight: 600; }
+    .meta { margin-top: 16px; font-size: 13px; color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Reporte Resumen de Carga — SeguraLib</h1>
+    <p class="sub">Escenario: hasta 50 VUs en 3 etapas (35 s) · Objetivo: http://localhost:5133</p>
+
+    <div class="grid">
+      <div class="card"><div class="lbl">Peticiones HTTP</div><div class="val">8212</div></div>
+      <div class="card"><div class="lbl">Tasa de Error</div><div class="val">0.00%</div></div>
+      <div class="card"><div class="lbl">Latencia Promedio</div><div class="val">2.42 ms</div></div>
+      <div class="card"><div class="lbl">Percentil p(95)</div><div class="val">8.11 ms</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Verificación / Endpoint</th><th>Aprobadas</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inicio status 200</td>
+          <td>2737 / 2737</td>
+          <td style="color:#15803d;font-weight:600;">Aprobado</td>
+        </tr>
+        <tr>
+          <td>Crear incidente status 200</td>
+          <td>2737 / 2737</td>
+          <td style="color:#15803d;font-weight:600;">Aprobado</td>
+        </tr>
+        <tr>
+          <td>Consulta token status 200</td>
+          <td>2737 / 2737</td>
+          <td style="color:#15803d;font-weight:600;">Aprobado</td>
+        </tr></tbody>
+    </table>
+
+    <div class="meta">
+      <strong>Iteraciones:</strong> 2737 · <strong>Rendimiento:</strong> 232.84 req/s ·
+      <strong>Mediana:</strong> 1.67 ms · <strong>Máximo:</strong> 46.70 ms ·
+      <strong>Umbral p(95):</strong> &lt; 3000 ms
+    </div>
+  </div>
+</body>
+</html>

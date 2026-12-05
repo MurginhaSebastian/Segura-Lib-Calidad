@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="0.120" timestamp="2026-12-05T00:22:20.601171-05:00">
+    <testcase classname="pruebas.sql.test_seguralib" name="test_cp01_generacion_token_sp" time="0.072" />
+    <testcase classname="pruebas.sql.test_seguralib" name="test_cp02_casos_limite_catalogos" time="0.004" />
+    <testcase classname="pruebas.sql.test_seguralib" name="test_cp03_integridad_relacional_incidente" time="0.010" />
+  </testsuite>
+</testsuites>

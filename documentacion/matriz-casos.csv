@@ -1,0 +1,161 @@
+﻿Caso,Nombre,Historia de usuario,Criterio de aceptacion,Tipo,Resultado,Fuente del resultado
+CP-01,Validar foto JPEG real dentro de los límites,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-02,Rechazar reporte sin ninguna foto (lista vacía o null),HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-03,Rechazar más de 5 fotos por reporte (caso límite 6),HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-04,Rechazar archivo PNG renombrado a .jpg (firma falsa),HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-05,Rechazar archivo con formato distinto a JPEG (.png / image/png),HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-06,"Límites de tamaño: 0 bytes, 10 MB exactos y 10 MB + 1 byte",HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-07,RedondearAlMinuto elimina segundos y milisegundos,HU-06,CA-06.1,Unitaria,Pasó,Ejecutado
+CP-08,Validación de modelo con campos obligatorios vacíos,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-09,"Coordenadas fuera de rango (latitud 91, longitud -181)",HU-04,CA-04.2,Unitaria,Pasó,Ejecutado
+CP-10,sp_GenerarTokenSeguimiento devuelve token con prefijo SGL-,HU-07,CA-07.1,Unitaria,Pasó,Ejecutado
+CP-11,Catálogos activos de Zonas y TiposIncidente (>= 8 cada uno),HU-01,CA-01.1,Integración API,Pasó,Ejecutado
+CP-12,Registro anónimo completo y generación de token SGL-AAAAMM-NNNNNN,HU-07,CA-07.1,Funcional E2E,Pasó,Ejecutado
+CP-13,Integridad relacional Incidente – Evidencia – Trazabilidad,HU-08,CA-08.1,Integración API,Pasó,Ejecutado
+CP-14,Consultar comprobante con token válido,HU-02,CA-02.1,Integración API,Pasó,Ejecutado
+CP-15,Consultar comprobante con token inexistente,HU-02,CA-02.2,Funcional E2E,Pasó,Ejecutado
+CP-16,Denuncia identificada sin correo ni teléfono,HU-05,CA-05.2,Funcional E2E,Pasó,Ejecutado
+CP-17,Fecha futura > 5 min rechazada (límite +4 min aceptado),HU-06,CA-06.2,Integración API,Pasó,Ejecutado
+CP-18,Bloqueo del envío sin ubicación GPS,HU-04,CA-04.2,Funcional E2E,Pasó,Ejecutado
+CP-19,Rechazar zona inactiva enviada por POST manipulado,HU-01,CA-01.1,Integración API,No pasó,Ejecutado
+CP-20,Rechazar teléfono con formato inválido en denuncia identificada,HU-05,CA-05.2,Integración API,No pasó,Ejecutado
+CP-21,Carga concurrente de 50 VUs: p(95) < 3000 ms y errores < 1 %,RNF-05,RNF-05,No Funcional,Pasó,Ejecutado
+CP-22,XSS almacenado en el título no se ejecuta en la confirmación,RNF-03,RNF-03,No Funcional,Pasó,Ejecutado
+CP-23,Auditoría automática de accesibilidad WCAG 2.1 AA,RNF-04,RQ-04,No Funcional,Pasó,Ejecutado
+CP-24,Anuncio de mensajes de estado a lectores de pantalla (WCAG 4.1.3),HU-04,CA-04.1,No Funcional,No pasó,Análisis de código fuente (pendiente automatizar)
+CP-25,Anonimato: no se guardan datos personales en modo anónimo,HU-05,CA-05.1,No Funcional,Pasó,Ejecutado
+CP-26,Protección CSRF: POST sin token antiforgery,RNF-03,RNF-03,No Funcional,Pasó,Ejecutado
+CP-27,Resistencia a enumeración de tokens de seguimiento,RNF-03,RNF-03,No Funcional,No pasó,Ejecutado
+CP-28,Diseño responsivo en móvil (375x667) y escritorio (1280x920),HU-01,CA-01.1,No Funcional,Pasó,Ejecutado
+CP-29,GET /Incidentes/Crear precarga la fecha actual redondeada al minuto,HU-06,CA-06.1,Integración API,Pasó,Ejecutado
+CP-30,GET /Incidentes/Crear lista solo catálogos activos en orden alfabético,HU-01,CA-01.1,Integración API,Pasó,Ejecutado
+CP-31,Límite exacto de fecha: +5 min aceptado y +6 min rechazado,HU-06,CA-06.2,Integración API,Pasó,Ejecutado
+CP-32,Fecha futura no deja registros y conserva lo escrito en el formulario,HU-06,CA-06.2,Integración API,Pasó,Ejecutado
+CP-33,Fecha pasada se guarda tal cual y FechaHoraRegistro usa la hora del servidor,HU-06,CA-06.2,Integración API,Pasó,Ejecutado
+CP-34,POST válido redirige (302) a Confirmación con token del mes actual,HU-07,CA-07.1,Integración API,Pasó,Ejecutado
+CP-35,20 registros consecutivos generan 20 tokens únicos,HU-07,CA-07.1,Integración API,Pasó,Ejecutado
+CP-36,"Confirmación muestra token, botón 'Copiar código' y advertencia",HU-07,CA-07.2,Integración API,Pasó,Ejecutado
+CP-37,Trazabilidad inicial con datos correctos en el mismo registro,HU-08,CA-08.1,Integración API,Pasó,Ejecutado
+CP-38,Descripción de Trazabilidad diferencia anónimo de identificado,HU-08,CA-08.2,Integración API,Pasó,Ejecutado
+CP-39,Registro rechazado no deja filas parciales ni archivos,HU-08,CA-08.1,Integración API,Pasó,Ejecutado
+CP-40,3 fotos se guardan en BD y en disco con nombre GUID,HU-03,CA-03.2,Integración API,Pasó,Ejecutado
+CP-41,POST sin fotos (saltando el JavaScript) se rechaza en el servidor,HU-03,CA-03.1,Integración API,Pasó,Ejecutado
+CP-42,Confirmación sin parámetro token devuelve 404,HU-02,CA-02.2,Integración API,Pasó,Ejecutado
+CP-43,Denuncia identificada con solo correo guarda los datos de contacto,HU-05,CA-05.2,Integración API,Pasó,Ejecutado
+CP-44,Correo con formato inválido se rechaza,HU-05,CA-05.2,Integración API,Pasó,Ejecutado
+CP-45,Coordenadas manipuladas por POST se rechazan,HU-04,CA-04.2,Integración API,Pasó,Ejecutado
+CP-46,Confirmación de denuncia identificada no expone datos de contacto,HU-02,CA-02.1,No Funcional,Pasó,Ejecutado
+CP-47,Caída de BD en SaveChanges: error controlado y sin fotos huérfanas,HU-08,CA-08.1,Integración API,No pasó,Ejecutado
+CP-48,Fecha con formato inválido: rechazo controlado sin error 500,HU-06,CA-06.2,Integración API,Pasó,Ejecutado
+CP-49,Fecha del año 1900 debe rechazarse por inconsistente,HU-06,CA-06.2,Integración API,No pasó,Ejecutado
+CP-50,Consultar Confirmación varias veces no cambia estado ni Trazabilidad,HU-08,CA-08.1,Integración API,Pasó,Ejecutado
+CP-51,Rechazar imagen con cabecera corrupta y extensión .jpg,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-52,Rechazar imagen con dimensiones superiores al límite máximo,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-53,Rechazar imagen con dimensiones inferiores al mínimo permitido,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-54,Aceptar imagen JPEG en el límite superior exacto de tamaño,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-55,Aceptar imagen JPEG en el límite inferior válido de tamaño,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-56,Rechazar título con espacios en blanco únicamente,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-57,Rechazar descripción con longitud inferior al mínimo exigido,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-58,Rechazar título que excede la longitud máxima permitida,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-59,Aceptar coordenadas GPS en el límite sur de La Libertad,HU-04,CA-04.2,Unitaria,Pasó,Ejecutado
+CP-60,Rechazar latitud fuera del rango geográfico válido (> 90 o < -90),HU-04,CA-04.2,Unitaria,Pasó,Ejecutado
+CP-61,Rechazar longitud fuera del rango geográfico válido (> 180 o < -180),HU-04,CA-04.2,Unitaria,Pasó,Ejecutado
+CP-62,Redondeo de fecha y hora elimina segundos sin alterar el minuto,HU-06,CA-06.1,Unitaria,Pasó,Ejecutado
+CP-63,Permitir fecha ligeramente adelantada dentro de tolerancia de 5 minutos,HU-06,CA-06.2,Unitaria,Pasó,Ejecutado
+CP-64,Rechazar fecha futura que supera en 6 minutos la hora actual,HU-06,CA-06.2,Unitaria,Pasó,Ejecutado
+CP-65,Validar modo identificado cuando se ingresa solo teléfono válido,HU-05,CA-05.2,Unitaria,Pasó,Ejecutado
+CP-66,Consulta API de inicio devuelve 200 OK y estructura HTML base,HU-01,CA-01.1,Integración API,Pasó,Ejecutado
+CP-67,Consulta de política de privacidad responde 200 OK sin autenticación,HU-05,CA-05.1,Integración API,Pasó,Ejecutado
+CP-68,Envío con TipoIncidenteId inexistente (9999) es rechazado,HU-01,CA-01.1,Integración API,Pasó,Ejecutado
+CP-69,Envío con ZonaId inexistente (9999) es rechazado,HU-01,CA-01.1,Integración API,Pasó,Ejecutado
+CP-70,Registro completo persiste coordenadas decimales con punto (en-US) sin truncar,HU-04,CA-04.2,Integración API,Pasó,Ejecutado
+CP-71,Flujo E2E completo de denuncia identificada con correo y teléfono válidos,HU-05,CA-05.2,Funcional E2E,Pasó,Ejecutado
+CP-72,Desactivar interruptor de anonimato despliega dinámicamente campos de contacto,HU-05,CA-05.2,Funcional E2E,Pasó,Ejecutado
+CP-73,Botón 'Copiar código' copia el token generado al portapapeles,HU-07,CA-07.2,Funcional E2E,Pasó,Ejecutado
+CP-74,Enlace 'Registrar otro incidente' en confirmación reinicia formulario limpio,HU-01,CA-01.1,Funcional E2E,Pasó,Ejecutado
+CP-75,Bloqueo de carga de archivos desde galería (input file inexistente o restringido),HU-03,CA-03.1,Aceptación,Pasó,Ejecutado
+CP-76,"Estampado de marca de agua con fecha, hora y GPS sobre foto capturada",HU-03,CA-03.1,Aceptación,Pasó,Ejecutado
+CP-77,Límite máximo de 5 fotografías en interfaz deshabilita captura adicional,HU-03,CA-03.1,Funcional E2E,Pasó,Ejecutado
+CP-78,Consulta de comprobante con token vacío o solo espacios devuelve 404 / error controlado,HU-02,CA-02.2,Integración API,Pasó,Ejecutado
+CP-79,Consulta de comprobante con inyección SQL en parámetro token es neutralizada,HU-02,CA-02.2,Seguridad,Pasó,Ejecutado
+CP-80,Inyección SQL en Titulo y Descripcion se almacena como texto literal seguro,HU-01,CA-01.1,Seguridad,Pasó,Ejecutado
+CP-81,Prevención de XSS almacenado en campo Descripcion al renderizar comprobante,HU-02,CA-02.1,Seguridad,Pasó,Ejecutado
+CP-82,Protección contra Path Traversal en nombres de archivo de evidencia,HU-03,CA-03.2,Seguridad,Pasó,Ejecutado
+CP-83,"Validación de integridad referencial entre Incidentes, EvidenciasIncidente y Trazabilidad",HU-08,CA-08.1,Integración API,Pasó,Ejecutado
+CP-84,Cumplimiento de criterios de aceptación HU-01 a HU-08 en ciclo Build v1.0,HU-01–HU-08,CA-01–CA-08,Aceptación,Pasó,Ejecutado
+CP-85,Validación de manifiesto PWA y disponibilidad de recursos estáticos (CSS/JS),HU-01,CA-01.1,Aceptación,Pasó,Ejecutado
+CP-86,Prueba de carga sostenida con 25 usuarios concurrentes (VUs),RNF-05,RNF-05,No Funcional,Pasó,Ejecutado
+CP-87,Prueba de pico de carga con 50 usuarios concurrentes (VUs máximos),RNF-05,RNF-05,No Funcional,Pasó,Ejecutado
+CP-88,Prueba de resistencia ante múltiples consultas consecutivas de token (GET),RNF-01,RNF-01,No Funcional,Pasó,Ejecutado
+CP-89,Auditoría de buenas prácticas web y seguridad de cabeceras en Lighthouse,RNF-02,RNF-02,No Funcional,Pasó,Ejecutado
+CP-90,Auditoría de optimización SEO y metadatos semánticos en Lighthouse,RNF-04,RNF-04,No Funcional,Pasó,Ejecutado
+CP-91,Redirección de HTTP a HTTPS en entorno configurado con puerto seguro,RNF-03,RNF-03,No Funcional,Pasó,Ejecutado
+CP-92,Validación de respuesta 500 controlada ante excepción en capa de datos,HU-08,CA-08.1,Integración API,Pasó,Ejecutado
+CP-93,Eliminación de archivo físico huérfano si falla la transacción en BD,HU-03,CA-03.2,Integración API,Pasó,Ejecutado
+CP-94,Acceso a ruta de panel administrativo de autoridad en Build v1.0,RNF-02,RQ-02,Aceptación,No pasó,Ejecutado
+CP-95,Consulta de endpoint de mapa de calor georreferenciado en Build v1.0,HU-04,CA-04.1,Integración API,No pasó,Ejecutado
+CP-96,Orden jerárquico descendente de encabezados (h1–h6) en /Incidentes/Crear,RNF-04,RQ-04,No Funcional,No pasó,Ejecutado
+CP-97,Rechazo de fecha de incidente anterior al límite histórico (< 1900-01-01),HU-06,CA-06.2,Integración API,No pasó,Ejecutado
+CP-98,Validación de formato de correo electrónico inválido al desactivar anonimato,HU-05,CA-05.2,Funcional E2E,Pasó,Ejecutado
+CP-99,Validación de teléfono con caracteres no numéricos en denuncia identificada,HU-05,CA-05.2,Unitaria,Pasó,Ejecutado
+CP-100,Generación de 50 tokens consecutivos garantiza cero colisiones en secuencia,HU-07,CA-07.1,Integración API,Pasó,Ejecutado
+CP-101,Persistencia de descripción de trazabilidad diferenciada para denunciante identificado,HU-08,CA-08.2,Integración API,Pasó,Ejecutado
+CP-102,Persistencia de descripción de trazabilidad para denunciante anónimo,HU-08,CA-08.2,Integración API,Pasó,Ejecutado
+CP-103,Comprobante público no expone correo ni teléfono de denuncia identificada,HU-02,CA-02.1,Seguridad,Pasó,Ejecutado
+CP-104,Comportamiento de formulario cuando el usuario deniega permiso de cámara,HU-03,CA-03.1,Funcional E2E,Pasó,Ejecutado
+CP-105,Comportamiento de formulario cuando el usuario deniega permiso de geolocalización,HU-04,CA-04.1,Funcional E2E,Pasó,Ejecutado
+CP-106,Navegación completa por teclado (Tab y Enter) en el formulario de reporte,RNF-04,RNF-04,No Funcional,Pasó,Ejecutado
+CP-107,"Contraste de color en botones principales, alertas y etiquetas del formulario",RNF-04,RQ-04,No Funcional,Pasó,Ejecutado
+CP-108,Adaptación en pantalla móvil angosta (360x740) sin desbordamiento horizontal,RNF-02,RNF-02,No Funcional,Pasó,Ejecutado
+CP-109,Adaptación en pantalla de escritorio amplia (1366x768 y 1920x1080),RNF-02,RNF-02,No Funcional,Pasó,Ejecutado
+CP-110,Tiempo de carga inicial del formulario /Incidentes/Crear menor a 3 segundos,RNF-01,RNF-01,No Funcional,Pasó,Ejecutado
+CP-111,Estabilidad de ejecución repetida de suite xUnit en 3 corridas consecutivas,RQ-01,RQ-01,No Funcional,Pasó,Ejecutado
+CP-112,Estabilidad de ejecución repetida de suite E2E Selenium en 2 corridas,HU-01–HU-08,RQ-05,Funcional E2E,Pasó,Ejecutado
+CP-113,Verificación de defect leakage (fuga de defectos) entre pruebas y ejecución final,RQ-03,RQ-03,Aceptación,Pasó,Ejecutado
+CP-114,Trazabilidad completa de historias de usuario HU-01 a HU-08 hacia casos de prueba,RQ-02,RQ-02,Aceptación,Pasó,Ejecutado
+CP-115,Trazabilidad de requisitos de calidad RQ-01 a RQ-05 frente a evidencias,RQ-05,RQ-05,Aceptación,Pasó,Ejecutado
+CP-116,Ejecución automatizada de pruebas unitarias y de integración en pipeline CI/CD,RQ-01,RQ-01,Integración API,Pasó,Ejecutado
+CP-117,Detección automática de fallo de compilación o prueba rota en pipeline CI/CD,RQ-03,RQ-03,Integración API,Pasó,Ejecutado
+CP-118,Prueba de estrés con ráfaga corta de peticiones concurrentes sobre endpoints críticos,RNF-05,RNF-05,No Funcional,Pasó,Ejecutado
+CP-119,Verificación de integridad de datos al consultar varias veces el mismo token (GET),HU-02,CA-02.1,Integración API,Pasó,Ejecutado
+CP-120,Consolidación final de calidad del producto (Build v1.0) para entrega EF,RQ-03,RQ-05,Aceptación,Pasó,Ejecutado
+CP-121,Rechazar archivo con extensión .pdf disfrazada como image/jpeg,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-122,Rechazar archivo con extensión .webp cuando solo se admite JPEG,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-123,Aceptar captura de cámara en resolución estándar 1280x720 JPEG,HU-03,CA-03.1,Unitaria,Pasó,Ejecutado
+CP-124,Rechazar TipoIncidenteId = 0 en validación del modelo de incidente,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-125,Rechazar ZonaId = 0 en validación del modelo de incidente,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-126,Validar que descripción con solo espacios en blanco sea rechazada,HU-01,CA-01.2,Unitaria,Pasó,Ejecutado
+CP-127,"Validar que coordenadas (0, 0) en océano sean rechazadas para Trujillo",HU-04,CA-04.2,Unitaria,Pasó,Ejecutado
+CP-128,Redondeo de fecha y hora al minuto en cambio de hora (23:59:45),HU-06,CA-06.1,Unitaria,Pasó,Ejecutado
+CP-129,Rechazar fecha de incidente con +10 minutos respecto a la hora actual,HU-06,CA-06.2,Unitaria,Pasó,Ejecutado
+CP-130,Aceptar fecha de incidente exactamente en +5 minutos (borde superior),HU-06,CA-06.2,Unitaria,Pasó,Ejecutado
+CP-131,Rechazar correo electrónico con doble arroba (usuario@@dominio.com),HU-05,CA-05.2,Unitaria,Pasó,Ejecutado
+CP-132,Aceptar denuncia identificada cuando solo se ingresa correo electrónico válido,HU-05,CA-05.2,Unitaria,Pasó,Ejecutado
+CP-133,POST /Incidentes/Crear con datos completos válidos retorna redirección 302,HU-01,CA-01.1,Integración API,Pasó,Ejecutado
+CP-134,POST /Incidentes/Crear sin título retorna vista de formulario sin insertar fila,HU-01,CA-01.2,Integración API,Pasó,Ejecutado
+CP-135,POST /Incidentes/Crear sin descripción retorna validación sin insertar fila,HU-01,CA-01.2,Integración API,Pasó,Ejecutado
+CP-136,GET /Incidentes/Confirmacion con token válido en minúsculas (sgl-...),HU-02,CA-02.1,Integración API,Pasó,Ejecutado
+CP-137,GET /Incidentes/Confirmacion con formato de token malformado (ABC-123),HU-02,CA-02.2,Integración API,Pasó,Ejecutado
+CP-138,Eliminación automática de registro si falla el guardado de evidencia en disco,HU-03,CA-03.2,Integración API,Pasó,Ejecutado
+CP-139,Registro simultáneo de 2 incidentes genera tokens y archivos GUID.jpg distintos,HU-07,CA-07.1,Integración API,Pasó,Ejecutado
+CP-140,Asociación de DenuncianteId anónimo reutilizable o aislado sin exponer PII,HU-05,CA-05.1,Integración API,Pasó,Ejecutado
+CP-141,Flujo E2E completo de registro anónimo con captura en vivo y consulta de token,HU-01,CA-01.1,Funcional E2E,Pasó,Ejecutado
+CP-142,Recarga de página en /Incidentes/Crear mantiene precarga de fecha al minuto,HU-06,CA-06.1,Funcional E2E,Pasó,Ejecutado
+CP-143,Bloqueo visual de envío al intentar enviar sin capturar ninguna foto,HU-03,CA-03.1,Funcional E2E,Pasó,Ejecutado
+CP-144,Bloqueo visual de envío cuando falta selección de tipo de incidente,HU-01,CA-01.2,Funcional E2E,Pasó,Ejecutado
+CP-145,Bloqueo visual de envío cuando falta selección de zona geográfica,HU-01,CA-01.2,Funcional E2E,Pasó,Ejecutado
+CP-146,Visualización correcta de múltiples evidencias (2 fotos) en un mismo incidente,HU-03,CA-03.2,Aceptación,Pasó,Ejecutado
+CP-147,Coherencia entre estado inicial en BD (EnEspera) y estado en comprobante web,HU-02,CA-02.1,Aceptación,Pasó,Ejecutado
+CP-148,Visualización de advertencia de resguardo del código de seguimiento,HU-07,CA-07.2,Aceptación,Pasó,Ejecutado
+CP-149,Función de actualización de estado de incidente por operador autorizado,HU-08,CA-08.1,Aceptación,No pasó,Ejecutado
+CP-150,Exportación de reporte de incidentes filtrados por zona y rango de fechas en PDF/CSV,RNF-02,RQ-02,Aceptación,No pasó,Ejecutado
+CP-151,Tasa de transferencia de red y volumen de datos bajo carga de 50 VUs,RNF-05,RNF-05,No Funcional,Pasó,Ejecutado
+CP-152,Latencia del percentil 90 (p(90)) en peticiones HTTP bajo concurrencia,RNF-01,RNF-01,No Funcional,Pasó,Ejecutado
+CP-153,Duración promedio de iteración completa en escenario de carga (50 VUs),RNF-05,RNF-05,No Funcional,Pasó,Ejecutado
+CP-154,Auditoría WCAG 2.1 AA en vista principal de bienvenida (/Home/Index),RNF-04,RQ-04,No Funcional,Pasó,Ejecutado
+CP-155,Auditoría WCAG 2.1 AA en vista de confirmación (/Incidentes/Confirmacion),RNF-04,RQ-04,No Funcional,Pasó,Ejecutado
+CP-156,Bloqueo de peticiones POST falsificadas sin token antiforgery válido,RNF-03,RNF-03,Seguridad,Pasó,Ejecutado
+CP-157,Validación de parámetros de cadena de conexión en entorno Testing,RQ-01,RQ-01,Integración API,Pasó,Ejecutado
+CP-158,Cobertura de pruebas unitarias sobre capa de aplicación (>= 80%),RQ-01,RQ-01,No Funcional,Pasó,Ejecutado
+CP-159,Verificación de cierre de defectos DEF-01 a DEF-03 antes de la entrega final,RQ-03,RQ-03,Aceptación,Pasó,Ejecutado
+CP-160,"Revisar coherencia integral entre informe, matriz de 160 casos y anexos",RQ-02,RQ-05,Aceptación,Pasó,Ejecutado
